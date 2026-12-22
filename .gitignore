@@ -1,0 +1,38 @@
+# Local secrets (commit only placeholder values in .env.example)
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+
+# Test and lint output
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# PyCharm and OS files
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local logs and AI drafts
+*.log
+/drafts/
+
+# Jekyll output, if you use it for GitHub Pages
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.sass-cache/
+/.bundle/
+/vendor/bundle/
