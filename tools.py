@@ -1,0 +1,64 @@
+import requests
+from dotenv import load_dotenv
+import os
+from langchain.tools import tool
+
+
+load_dotenv()
+GH_TOKEN = os.getenv("GH_TOKEN")
+RELEASES_ENDPOINT = 'https://api.github.com/repos/sara-czasak/py-simple-wrap/releases'
+
+
+@tool
+def get_repo_releases():
+    """ Returns a dictionary of releases. Each release in the dictionary contains: tag name, published at (date), body and html url"""
+    data = {}
+    try:
+        headers = {
+            'Authorization': f'token {GH_TOKEN}',
+            'Accept': 'application/vnd.github.v3+json'
+        }
+        response = requests.get(RELEASES_ENDPOINT, headers=headers)
+        response.raise_for_status()
+        all_data = response.json()
+        for i in range(len(all_data)):
+            data[i] = {
+                "tag_name": all_data[i]['tag_name'],
+                "published_at": all_data[i]['published_at'],
+                "body": all_data[i]["body"],
+                "html_url": all_data[i]["html_url"],
+            }
+        return data
+    except Exception as e:
+        return str(e)
+
+
+@tool
+def get_pull_request(pull_request_number):
+    """Gets pull request details"""
+    pull_request_endpoint = f'https://api.github.com/repos/sara-czasak/py-simple-wrap/pulls/{pull_request_number}'
+
+    data = {}
+    try:
+        headers = {
+            'Authorization': f'token {GH_TOKEN}',
+            'Accept': 'application/vnd.github.v3+json'
+        }
+        response = requests.get(pull_request_endpoint, headers=headers)
+        response.raise_for_status()
+        all_data = response.json()
+        return all_data
+    except Exception as e:
+        return str(e)
+
+
+
+if __name__ == "__main__":
+    print("GET REPO RELEASES")
+    print(get_repo_releases.invoke({}))
+    print("-"*130 + "\n")
+    print("GET PULL REQUEST")
+    print(get_pull_request.invoke({"pull_request_number": 747}))
+    print("-"*130 + "\n")
+
+
