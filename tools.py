@@ -2,6 +2,7 @@ import requests
 from dotenv import load_dotenv
 import os
 from langchain.tools import tool
+from pprint import pprint
 
 
 load_dotenv()
@@ -34,8 +35,8 @@ def get_repo_releases():
 
 
 @tool
-def get_pull_request(pull_request_number):
-    """Gets pull request details"""
+def get_pull_request(pull_request_number: int):
+    """Takes a pull request number (integer) and returns details of that pull request"""
     pull_request_endpoint = f'https://api.github.com/repos/sara-czasak/py-simple-wrap/pulls/{pull_request_number}'
 
     data = {}
@@ -47,18 +48,23 @@ def get_pull_request(pull_request_number):
         response = requests.get(pull_request_endpoint, headers=headers)
         response.raise_for_status()
         all_data = response.json()
-        return all_data
+        data['title'] = all_data['title']
+        data['merged_at'] = all_data['merged_at']
+        data['body'] = all_data["body"]
+        data['html_url'] = all_data["html_url"]
+        data["author"] = all_data['head']['repo']['owner']['login']
+        return data
     except Exception as e:
         return str(e)
 
 
 
 if __name__ == "__main__":
-    print("GET REPO RELEASES")
-    print(get_repo_releases.invoke({}))
-    print("-"*130 + "\n")
+    # print("GET REPO RELEASES")
+    # print(get_repo_releases.invoke({}))
+    # print("-"*130 + "\n")
     print("GET PULL REQUEST")
-    print(get_pull_request.invoke({"pull_request_number": 747}))
+    pprint(get_pull_request.invoke({"pull_request_number": 747}))
     print("-"*130 + "\n")
 
 
