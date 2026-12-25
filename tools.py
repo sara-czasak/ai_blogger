@@ -12,7 +12,12 @@ RELEASES_ENDPOINT = 'https://api.github.com/repos/sara-czasak/py-simple-wrap/rel
 
 @tool
 def get_repo_releases():
-    """ Returns a dictionary of releases. Each release in the dictionary contains: tag name, published at (date), body and html url"""
+    """ Returns a dictionary of releases. Each release in the dictionary contains:
+    - tag name,
+    - published at (date),
+    - body
+    - html url
+    """
     data = {}
     try:
         headers = {
@@ -36,7 +41,13 @@ def get_repo_releases():
 
 @tool
 def get_pull_request(pull_request_number: int):
-    """Takes a pull request number (integer) and returns details of that pull request"""
+    """Takes a pull request number (integer) and returns details of that pull request including:
+    - title: pull request title
+    - merged_at: Time when pull request was merged
+    - body: The pull request body
+    - html_url: The pull request url
+    - author: The pull request author
+    """
     pull_request_endpoint = f'https://api.github.com/repos/sara-czasak/py-simple-wrap/pulls/{pull_request_number}'
 
     data = {}
@@ -52,7 +63,7 @@ def get_pull_request(pull_request_number: int):
         data['merged_at'] = all_data['merged_at']
         data['body'] = all_data["body"]
         data['html_url'] = all_data["html_url"]
-        data["author"] = all_data['head']['repo']['owner']['login']
+        data["author"] = all_data['user']['login']
         return data
     except Exception as e:
         return str(e)
