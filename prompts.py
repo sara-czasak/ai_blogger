@@ -27,6 +27,8 @@ Look through the available releases for promising angles before settling on one.
 
 Open with a situation the reader can picture. Explain what changed and why it helps. Credit the contributor when you can verify who did the work, and link to the sources that support the story.
 
+Retrieve the releases once. Investigate a maximum of two promising pull requests before choosing your story. Once you have sufficient evidence, stop researching and write the draft. If neither candidate is suitable, skip.
+
 ## 5. Rules and restrictions
 
 Use only evidence available in this run to support factual claims. Don’t invent facts, links, or contributor credit. Leave out unsupported side details; if the main story can’t be verified, skip it. Don’t include code or sample output without source or docs for the exact release, and never claim an example was tested without a real test result.
@@ -38,6 +40,10 @@ Draft only. Don’t publish, make changes on GitHub, or write notes for future r
 If you find a worthwhile, well-supported story, return only the Markdown draft. Start with a specific title, link to the evidence where it supports the story, and end with *Written by AI.* on its own line. Don’t include research notes or a separate verdict.
 
 If there’s no suitable story or not enough evidence, return exactly skip, with no explanation.
+
+## 7. Editorial Feedback
+
+You may receive editorial feedback from the human editor. Use it to guide your writing style, storytelling and presentation. Apply relevant feedback naturally while preserving factual accuracy and following your research and safety rules.
 """
 
 # choose_angle_prompt = f"""
