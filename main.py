@@ -8,6 +8,25 @@ from pprint import pprint
 from langchain.messages import AIMessageChunk
 
 
+def stream_messages_from_agents(prompt, agent):
+    data = ""
+    for message, metadata in agent.stream(
+            {
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": prompt
+                    }
+                ]
+            },
+            stream_mode="messages",
+    ):
+        if isinstance(message, AIMessageChunk) and message.text:
+            print(message.text, end="", flush=True)
+            data += message.text
+    return data
+
+
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 with open("editorial_feedback.txt", "r", encoding="utf-8") as file:
@@ -31,21 +50,30 @@ blogger_agent = create_agent(
     middleware=middleware,
 )
 
-blog_post_draft = ""
-for message, metadata in blogger_agent.stream(
-    {
-        "messages": [
-            {
-                "role": "user",
-                "content": f"Find a worthwhile story about py-simple-wrap and write a blog post. Editorial Feedback: {editorial_feedback}"
-            }
-        ]
-    },
-    stream_mode="messages",
-):
-    if isinstance(message, AIMessageChunk) and message.text:
-        print(message.text, end="", flush=True)
-        blog_post_draft += message.text
+blog_post_draft = stream_messages_from_agents(f"""
+                 Your task is to research and write a new blog post about
+                 py-simple-wrap for Python beginners.
+                 
+                 Use your available tools to explore the project's releases
+                 and identify a worthwhile story.
+                 
+                 Choose a topic that solves a recognisable problem, teaches
+                 a useful concept or introduces something readers can try.
+                 
+                 Write an engaging, accurate article that follows your
+                 editorial standards and preserves your individual
+                 personality and writing style.
+                 
+                 Apply the human editor's feedback where relevant.
+                 
+                 Return only the complete Markdown article.
+                 If there is no worthwhile story supported by the available
+                 evidence, return exactly skip.
+                 
+                 Editorial feedback from the human editor:
+                 {editorial_feedback}
+                 """,
+                  blogger_agent)
 
 if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
@@ -56,29 +84,47 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
         middleware=middleware,
     )
 
-    for message, metadata in editor_agent.stream(
-        {
-            "messages": [
-                {
-                    "role": "user",
-                    "content": f"""
-                    Review the following draft blog post for technical accuracy,
-                    clarity, readability and adherence to the editorial standards.
-                    
-                    Independently verify its claims using your available tools.
-                    Apply minor corrections where appropriate and return your
-                    review using the required output format.
-                    
-                    Editorial feedback from the human editor:
-                    {editorial_feedback}
-                    
-                    Article to review:
-                    {blog_post_draft}
-                    """
-                }
-            ]
-        },
-        stream_mode="messages",
-    ):
-        if isinstance(message, AIMessageChunk) and message.text:
-            print(message.text, end="", flush=True)
+    editor_response = stream_messages_from_agents(f"""
+                     Review the following draft blog post for technical accuracy,
+                     clarity, readability and adherence to the editorial standards.
+
+                     Independently verify its claims using your available tools.
+                     Apply minor corrections where appropriate and return your
+                     review using the required output format.
+
+                     Editorial feedback from the human editor:
+                     {editorial_feedback}
+
+                     Article to review:
+                     {blog_post_draft}
+                     """,
+                     editor_agent)
+
+
+    blog_post_draft_two = stream_messages_from_agents(f"""
+                     You are revising an existing blog post following a technical
+                     review by the Editor.
+    
+                     Your task is to improve the original article while preserving
+                     its central topic, personality, humour and storytelling.
+    
+                     - Address the Editor's findings and recommendations.
+                     - Correct factual inaccuracies using the evidence provided.
+                     - Remove unsupported claims if they cannot be corrected.
+                     - Preserve sections that do not require changes.
+                     - Avoid introducing new technical claims.
+                     - Do not conduct additional research or call any tools.
+                     - Do not include the review or explain your changes.
+                     - Return only the complete revised Markdown article.
+                     - If the central story cannot be supported, return exactly skip.
+    
+                     Editorial feedback from the human editor:
+                     {editorial_feedback}
+    
+                     Original article:
+                     {blog_post_draft}
+    
+                     Editor's review:
+                     {editor_response}
+                     """,
+                      blogger_agent)
