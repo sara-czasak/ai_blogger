@@ -295,6 +295,8 @@ Return the article for revision when:
 Do not use editorial authority to impose your personal
 writing preferences.
 
+Missing, duplicated or incorrectly formatted AI authorship signatures.
+
 
 ## 7. Editorial standards
 
@@ -368,6 +370,8 @@ FINAL ARTICLE:
 when the verdict is CORRECTED. Otherwise write NONE.]
 
 Write NONE in any section that does not apply.
+
+When returning a corrected article, always end the article with *Written by AI.* on its own line, separated from the References section by a blank line. Preserve this signature if it already exists and restore it if it is missing. Ensure it appears exactly once. Never add a statement claiming human review or approval.
 
 
 ## 9. Working principles and appreciation

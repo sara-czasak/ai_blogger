@@ -100,31 +100,59 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
                      """,
                      editor_agent)
 
+    verdict = editor_response.partition("VERDICT:")[2].strip().splitlines()
+    verdict = verdict[0].strip().upper() if verdict else ""
+    if verdict == "REVISE":
+        blog_post_draft_two = stream_messages_from_agents(f"""
+                         You are revising an existing blog post following a technical
+                         review by the Editor.
+        
+                         Your task is to improve the original article while preserving
+                         its central topic, personality, humour and storytelling.
+        
+                         - Address the Editor's findings and recommendations.
+                         - Correct factual inaccuracies using the evidence provided.
+                         - Remove unsupported claims if they cannot be corrected.
+                         - Preserve sections that do not require changes.
+                         - Avoid introducing new technical claims.
+                         - Do not conduct additional research or call any tools.
+                         - Do not include the review or explain your changes.
+                         - Return only the complete revised Markdown article.
+                         - If the central story cannot be supported, return exactly skip.
+        
+                         Editorial feedback from the human editor:
+                         {editorial_feedback}
+        
+                         Original article:
+                         {blog_post_draft}
+        
+                         Editor's review:
+                         {editor_response}
+                         """,
+                          blogger_agent)
 
-    blog_post_draft_two = stream_messages_from_agents(f"""
-                     You are revising an existing blog post following a technical
-                     review by the Editor.
+        if blog_post_draft_two.strip() and blog_post_draft_two.strip().lower() != "skip":
+            editor_response_two = stream_messages_from_agents(f"""
+                Your task is to perform the final review of a revised
+                blog post.
     
-                     Your task is to improve the original article while preserving
-                     its central topic, personality, humour and storytelling.
+                Check whether the previous review's findings have
+                been addressed. Independently verify the revised
+                article and identify any newly introduced errors.
     
-                     - Address the Editor's findings and recommendations.
-                     - Correct factual inaccuracies using the evidence provided.
-                     - Remove unsupported claims if they cannot be corrected.
-                     - Preserve sections that do not require changes.
-                     - Avoid introducing new technical claims.
-                     - Do not conduct additional research or call any tools.
-                     - Do not include the review or explain your changes.
-                     - Return only the complete revised Markdown article.
-                     - If the central story cannot be supported, return exactly skip.
+                Pay particular attention to new code examples,
+                their syntax and technical accuracy.
     
-                     Editorial feedback from the human editor:
-                     {editorial_feedback}
+                This is the final review round. Follow your normal
+                editorial standards and verdict format.
     
-                     Original article:
-                     {blog_post_draft}
+                Editorial feedback:
+                {editorial_feedback}
     
-                     Editor's review:
-                     {editor_response}
-                     """,
-                      blogger_agent)
+                Previous review:
+                {editor_response}
+    
+                Revised article:
+                {blog_post_draft_two}
+                """,
+                editor_agent)
