@@ -71,7 +71,17 @@ def get_pull_request(pull_request_number: int):
 
 @tool
 def get_source_file(file_path: str, release_tag: str):
-    """Gets the needed files"""
+    """Retrieve Python source code from a specific py-simple-wrap release.
+
+    Args:
+        file_path: Full repository-relative path to the source file.
+            Python modules are located under py_simple_package/src/py_simple/.
+            Example: py_simple_package/src/py_simple/easy_terminal.py
+        release_tag: The exact release tag, e.g. v0.10.1.
+
+    Returns:
+        The raw source code as text, or an error message.
+    """
     try:
         headers = {
             'Authorization': f'token {GH_TOKEN}',
@@ -86,13 +96,12 @@ def get_source_file(file_path: str, release_tag: str):
 
 
 if __name__ == "__main__":
-    # print("GET REPO RELEASES")
-    # print(get_repo_releases.invoke({}))
-    # print("-"*130 + "\n")
-    # print("GET PULL REQUEST")
-    # pprint(get_pull_request.invoke({"pull_request_number": 747}))
-    # print("-"*130 + "\n")
-    # print("GET SOURCE FILE")
-    # print(get_source_file.invoke({"file_path": "py_simple_package/src/py_simple/__init__.py", "release_tag": "v0.10.0"}))
-    # print("-"*130 + "\n")
-    pass
+    print("GET REPO RELEASES")
+    print(get_repo_releases.invoke({}))
+    print("-"*130 + "\n")
+    print("GET PULL REQUEST")
+    pprint(get_pull_request.invoke({"pull_request_number": 747}))
+    print("-"*130 + "\n")
+    print("GET SOURCE FILE")
+    print(get_source_file.invoke({"file_path": "py_simple_package/src/py_simple/__init__.py", "release_tag": "v0.10.0"}))
+    print("-"*130 + "\n")
