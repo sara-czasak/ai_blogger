@@ -69,13 +69,30 @@ def get_pull_request(pull_request_number: int):
         return str(e)
 
 
+@tool
+def get_source_file(file_path: str, release_tag: str):
+    """Gets the needed files"""
+    try:
+        headers = {
+            'Authorization': f'token {GH_TOKEN}',
+            "Accept": "application/vnd.github.raw+json"
+        }
+        endpoint = f"https://api.github.com/repos/sara-czasak/py-simple-wrap/contents/{file_path}?ref={release_tag}"
+        response = requests.get(endpoint, headers=headers)
+        response.raise_for_status()
+        return response.text
+    except Exception as e:
+        return str(e)
+
 
 if __name__ == "__main__":
     # print("GET REPO RELEASES")
     # print(get_repo_releases.invoke({}))
     # print("-"*130 + "\n")
-    print("GET PULL REQUEST")
-    pprint(get_pull_request.invoke({"pull_request_number": 747}))
-    print("-"*130 + "\n")
-
-
+    # print("GET PULL REQUEST")
+    # pprint(get_pull_request.invoke({"pull_request_number": 747}))
+    # print("-"*130 + "\n")
+    # print("GET SOURCE FILE")
+    # print(get_source_file.invoke({"file_path": "py_simple_package/src/py_simple/__init__.py", "release_tag": "v0.10.0"}))
+    # print("-"*130 + "\n")
+    pass

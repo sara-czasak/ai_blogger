@@ -1,6 +1,6 @@
 import py_simple
-from prompts import blogger_system_prompt
-from tools import get_repo_releases, get_pull_request
+from prompts import blogger_system_prompt, editor_system_prompt
+from tools import get_repo_releases, get_pull_request, get_source_file
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
 import os
@@ -19,15 +19,19 @@ middleware = [
     ToolCallLimitMiddleware(run_limit=5, exit_behavior="error"),
 ]
 
-model = py_simple.easy_ai.get_model(provider="google", model_name="gemini-3.5-flash", api_key=API_KEY)
+blogger_model = py_simple.easy_ai.get_model(provider="google", model_name="gemini-3.5-flash", api_key=API_KEY)
+
+editor_model = py_simple.easy_ai.get_model(provider="google", model_name="gemini-helium", api_key=API_KEY)
+
 
 blogger_agent = create_agent(
-    model=model,
+    model=blogger_model,
     tools=[get_repo_releases, get_pull_request],
     system_prompt = blogger_system_prompt,
     middleware=middleware,
 )
 
+blog_post_draft = ""
 for message, metadata in blogger_agent.stream(
     {
         "messages": [
@@ -41,28 +45,40 @@ for message, metadata in blogger_agent.stream(
 ):
     if isinstance(message, AIMessageChunk) and message.text:
         print(message.text, end="", flush=True)
+        blog_post_draft += message.text
 
+if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
-# response = blogger_agent.invoke(
-#     {
-#         "messages": [
-#         {
-#             "role": "user",
-#             "content": "Find a worthwhile story about py-simple-wrap and write a blog post."
-#             }
-#         ], "stream_mode": "updates",
-#     },
-# )
-#
-# pprint(response)
+    editor_agent = create_agent(
+        model=editor_model,
+        tools=[get_repo_releases, get_pull_request, get_source_file],
+        system_prompt = editor_system_prompt,
+        middleware=middleware,
+    )
 
-# data = str(get_repo_releases())
-
-# chosen_angle = py_simple.ask_ai(model, choose_angle_prompt)[0]['text']
-#
-# if "skip" in chosen_angle.lower().strip():
-#     pass
-# else:
-#     blog_post_draft = py_simple.ask_ai(model, blog_post_prompt)[0]['text']
-#     print(blog_post_draft)
-#     print(py_simple.ask_ai(model, proof_reading_prompt)[0]['text'])
+    for message, metadata in editor_agent.stream(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": f"""
+                    Review the following draft blog post for technical accuracy,
+                    clarity, readability and adherence to the editorial standards.
+                    
+                    Independently verify its claims using your available tools.
+                    Apply minor corrections where appropriate and return your
+                    review using the required output format.
+                    
+                    Editorial feedback from the human editor:
+                    {editorial_feedback}
+                    
+                    Article to review:
+                    {blog_post_draft}
+                    """
+                }
+            ]
+        },
+        stream_mode="messages",
+    ):
+        if isinstance(message, AIMessageChunk) and message.text:
+            print(message.text, end="", flush=True)
