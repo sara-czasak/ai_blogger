@@ -118,7 +118,7 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
     final_article = check_if_article_approved(blog_post_draft, editor_response)
 
-    if  final_article is None:
+    if  verdict == "REVISE":
         blog_post_draft_two = stream_messages_from_agents(f"""
                          You are revising an existing blog post following a technical
                          review by the Editor.
