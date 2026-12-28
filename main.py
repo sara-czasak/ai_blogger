@@ -28,13 +28,13 @@ def stream_messages_from_agents(prompt, agent):
 
 
 def check_if_article_approved(post_draft, editors_response):
-    editors_verdict = editor_response.partition("VERDICT:")[2].strip().splitlines()
-    editors_verdict = editors_verdict[0].strip().upper() if editors_verdict else ""
+    editors_verdict = editors_response.partition("VERDICT:")[2].strip().splitlines()
+    editors_verdict = editors_response[0].strip().upper() if editors_response else ""
 
     if editors_verdict == "APPROVED":
         return post_draft
     elif editors_verdict == "CORRECTED":
-        final_article = editor_response.partition("FINAL ARTICLE:")[
+        final_article = editors_response.partition("FINAL ARTICLE:")[
             2].strip().splitlines()
         return final_article
     else:
