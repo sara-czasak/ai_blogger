@@ -4,7 +4,6 @@ from tools import get_repo_releases, get_pull_request, get_source_file
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
 import os
-from pprint import pprint
 from langchain.messages import AIMessageChunk
 
 
@@ -35,7 +34,7 @@ def check_if_article_approved(post_draft, editors_response):
         return post_draft
     elif editors_verdict == "CORRECTED":
         final_article = editors_response.partition("FINAL ARTICLE:")[
-            2].strip().splitlines()
+            2].strip()
         return final_article
     else:
         return None
