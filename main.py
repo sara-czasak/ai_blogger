@@ -7,7 +7,7 @@ import os
 from langchain.messages import AIMessageChunk
 
 
-def stream_messages_from_agents(prompt, agent):
+def stream_messages_from_agents(prompt: str, agent) -> str:
     data = ""
     for message, metadata in agent.stream(
             {
@@ -26,29 +26,31 @@ def stream_messages_from_agents(prompt, agent):
     return data
 
 
-def save_article_draft(filename, article):
+def save_article_draft(filename: str, article: str) -> None:
     path = f"./drafts/{filename}.md"
     with open(path, "w", encoding="utf-8") as file:
         file.write(article)
 
 
-def check_if_article_approved(post_draft, editors_response):
+def check_if_article_approved(post_draft: str, editors_response: str) -> str | None:
     editors_verdict = editors_response.partition("VERDICT:")[2].strip().splitlines()
     editors_verdict = editors_verdict[0].strip().upper() if editors_verdict else ""
 
+    date = py_simple.dd_mm_yyyy()
+
     if editors_verdict == "APPROVED":
-        title = py_simple.to_snake_case(blog_post_draft_two[0])
-        save_article_draft(title, final_article)
+        title = py_simple.to_snake_case(post_draft.strip().splitlines()[0])
+        final_title = date + "_" + title
+        save_article_draft(final_title, post_draft)
         return post_draft
     elif editors_verdict == "CORRECTED":
         article = editors_response.partition("FINAL ARTICLE:")[
             2].strip()
         if article == "":
             return None
-        date = py_simple.dd_mm_yyyy()
-        title = py_simple.to_snake_case(article[0])
+        title = py_simple.to_snake_case(article.split("\n")[0])
         final_title = date + "_" + title
-        save_article_draft(final_title, final_article)
+        save_article_draft(final_title, article)
         return article
     else:
         return None
