@@ -29,7 +29,7 @@ def stream_messages_from_agents(prompt, agent):
 
 def check_if_article_approved(post_draft, editors_response):
     editors_verdict = editors_response.partition("VERDICT:")[2].strip().splitlines()
-    editors_verdict = editors_response[0].strip().upper() if editors_response else ""
+    editors_verdict = editors_verdict[0].strip().upper() if editors_response else ""
 
     if editors_verdict == "APPROVED":
         return post_draft
