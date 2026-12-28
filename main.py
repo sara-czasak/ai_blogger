@@ -27,6 +27,16 @@ def stream_messages_from_agents(prompt, agent):
     return data
 
 
+def check_if_article_approved(post_draft, editors_response):
+    editors_verdict = editor_response.partition("VERDICT:")[2].strip().splitlines()
+    editors_verdict = editors_verdict[0].strip().upper() if editors_verdict else ""
+
+    if editors_verdict == "APPROVED" or editors_verdict == "CORRECTED":
+        return True
+    else:
+        return False
+
+
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 with open("editorial_feedback.txt", "r", encoding="utf-8") as file:
@@ -156,3 +166,4 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
                 {blog_post_draft_two}
                 """,
                 editor_agent)
+
