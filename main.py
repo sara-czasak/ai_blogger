@@ -45,7 +45,7 @@ def check_if_article_approved(post_draft, editors_response):
             2].strip()
         if article == "":
             return None
-        title = py_simple.to_snake_case(blog_post_draft_two[0])
+        title = py_simple.to_snake_case(article[0])
         save_article_draft(title, final_article)
         return article
     else:
