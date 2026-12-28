@@ -37,14 +37,16 @@ def check_if_article_approved(post_draft, editors_response):
     editors_verdict = editors_verdict[0].strip().upper() if editors_verdict else ""
 
     if editors_verdict == "APPROVED":
-        save_article_draft("draft1", post_draft)
+        title = py_simple.to_snake_case(blog_post_draft_two[0])
+        save_article_draft(title, final_article)
         return post_draft
     elif editors_verdict == "CORRECTED":
         article = editors_response.partition("FINAL ARTICLE:")[
             2].strip()
         if article == "":
             return None
-        save_article_draft("draft1", article)
+        title = py_simple.to_snake_case(blog_post_draft_two[0])
+        save_article_draft(title, final_article)
         return article
     else:
         return None
@@ -189,7 +191,4 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
 
             final_article = check_if_article_approved(blog_post_draft_two, editor_response_two)
-
-            title = py_simple.to_snake_case(blog_post_draft_two[0])
-            save_article_draft(title, final_article)
 
