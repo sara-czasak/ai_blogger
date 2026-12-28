@@ -33,9 +33,9 @@ def check_if_article_approved(post_draft, editors_response):
     if editors_verdict == "APPROVED":
         return post_draft
     elif editors_verdict == "CORRECTED":
-        final_article = editors_response.partition("FINAL ARTICLE:")[
+        article = editors_response.partition("FINAL ARTICLE:")[
             2].strip()
-        return final_article
+        return article
     else:
         return None
 
@@ -115,7 +115,10 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
     verdict = editor_response.partition("VERDICT:")[2].strip().splitlines()
     verdict = verdict[0].strip().upper() if verdict else ""
-    if check_if_article_approved(blog_post_draft, editor_response) is None:
+
+    final_article = check_if_article_approved(blog_post_draft, editor_response)
+
+    if  final_article is None:
         blog_post_draft_two = stream_messages_from_agents(f"""
                          You are revising an existing blog post following a technical
                          review by the Editor.
