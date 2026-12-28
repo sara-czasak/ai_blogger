@@ -45,8 +45,10 @@ def check_if_article_approved(post_draft, editors_response):
             2].strip()
         if article == "":
             return None
+        date = py_simple.dd_mm_yyyy()
         title = py_simple.to_snake_case(article[0])
-        save_article_draft(title, final_article)
+        final_title = date + "_" + title
+        save_article_draft(final_title, final_article)
         return article
     else:
         return None
