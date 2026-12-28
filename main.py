@@ -26,15 +26,25 @@ def stream_messages_from_agents(prompt, agent):
     return data
 
 
+def save_article_draft(filename, article):
+    path = f"./drafts/{filename}.md"
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(article)
+
+
 def check_if_article_approved(post_draft, editors_response):
     editors_verdict = editors_response.partition("VERDICT:")[2].strip().splitlines()
     editors_verdict = editors_verdict[0].strip().upper() if editors_verdict else ""
 
     if editors_verdict == "APPROVED":
+        save_article_draft("draft1", post_draft)
         return post_draft
     elif editors_verdict == "CORRECTED":
         article = editors_response.partition("FINAL ARTICLE:")[
             2].strip()
+        if article == "":
+            return None
+        save_article_draft("draft1", article)
         return article
     else:
         return None
@@ -87,6 +97,10 @@ blog_post_draft = stream_messages_from_agents(f"""
                  {editorial_feedback}
                  """,
                   blogger_agent)
+
+
+final_article = None
+
 
 if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
@@ -172,4 +186,7 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
                 {blog_post_draft_two}
                 """,
                 editor_agent)
+
+
+            final_article = check_if_article_approved(blog_post_draft_two, editor_response_two)
 
