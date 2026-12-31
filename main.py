@@ -121,7 +121,7 @@ blog_post_draft = stream_messages_from_agents(f"""
                  
                  Apply the human editor's feedback where relevant.
                  
-                 Return only the complete Markdown article.
+                 On a successful first draft, write TOPIC: followed by a short description of the specific lesson on the same line. Then leave a blank line and write the complete Markdown article.
                  If there is no worthwhile story supported by the available
                  evidence, return exactly skip.
                  
@@ -132,7 +132,6 @@ blog_post_draft = stream_messages_from_agents(f"""
 
 
 final_article = None
-
 
 if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 

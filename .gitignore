@@ -27,7 +27,7 @@ Thumbs.db
 
 # Local logs and AI drafts
 *.log
-/drafts/
+
 
 # Jekyll output, if you use it for GitHub Pages
 /_site/
@@ -39,3 +39,5 @@ Thumbs.db
 
 test.py
 /editor_briefs/
+/drafts/
+/resources/
