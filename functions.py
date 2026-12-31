@@ -113,7 +113,7 @@ def save_topic(topic: str) -> None:
 def get_quote_of_the_day():
     api_ninjas_api = os.getenv("API_NINJAS_API")
     r = requests.get(
-    "https://api.api-ninjas.com/v2/randomquotes?categories=success,wisdom",
+    "https://api.api-ninjas.com/v2/quoteoftheday",
     headers={'X-Api-Key': api_ninjas_api},
     timeout=30,
 )
@@ -140,7 +140,6 @@ def prepare_email_body():
                       .replace("[REPO-NAME]", repo))
     return email_template
 
-print(prepare_email_body())
 
 def email_article() -> None:
     gmail_user = os.getenv("EMAIL_FROM")
@@ -156,4 +155,3 @@ def email_article() -> None:
         s.login(gmail_user, app_password)
         s.send_message(msg)
 
-# email_article()
