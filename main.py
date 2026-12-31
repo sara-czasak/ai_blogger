@@ -82,6 +82,21 @@ def check_if_article_approved(post_draft: str, editors_response: str) -> str | N
         return None
 
 
+def get_topic_and_post(outout: str) -> tuple:
+    topic = outout.partition("\n")[0].partition("TOPIC: ")[-1].strip()
+
+    post = outout.partition("\n")[2]
+    return topic, post
+
+
+def save_topic(topic: str) -> None:
+    if not os.path.exists("resources"):
+        os.makedirs("resources")
+    path = f"resources/topics.txt"
+    with open(path, "a", encoding="utf-8") as file:
+        file.write(f"{topic}\n")
+
+
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 with open("editorial_feedback.txt", "r", encoding="utf-8") as file:
@@ -135,6 +150,8 @@ final_article = None
 
 if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
+    topic, post = get_topic_and_post(blog_post_draft)
+
     editor_agent = create_agent(
         model=editor_model,
         tools=[get_repo_releases, get_pull_request, get_source_file],
@@ -154,7 +171,7 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
                      {editorial_feedback}
 
                      Article to review:
-                     {blog_post_draft}
+                     {post}
                      """,
                      editor_agent)
 
