@@ -36,3 +36,6 @@ Thumbs.db
 /.sass-cache/
 /.bundle/
 /vendor/bundle/
+
+test.py
+/editor_briefs/

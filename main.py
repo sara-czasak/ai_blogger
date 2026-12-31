@@ -48,6 +48,14 @@ def save_editor_brief(brief: str) -> None:
             file.write(f"{brief}\n\n")
 
 
+def get_editors_brief(editors_output) -> None:
+    get_brief = editors_output.partition("EDITORIAL BRIEF:")[
+        2].strip().splitlines()
+
+    stop_index = get_brief.index("FINAL ARTICLE:")
+    save_editor_brief(get_brief[0:stop_index])
+
+
 def check_if_article_approved(post_draft: str, editors_response: str) -> str | None:
     editors_verdict = editors_response.partition("VERDICT:")[2].strip().splitlines()
     editors_verdict = editors_verdict[0].strip().upper() if editors_verdict else ""
@@ -153,6 +161,7 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
     verdict = verdict[0].strip().upper() if verdict else ""
 
     final_article = check_if_article_approved(blog_post_draft, editor_response)
+    get_editors_brief(editor_response)
 
     if  verdict == "REVISE":
         blog_post_draft_two = stream_messages_from_agents(f"""
@@ -211,3 +220,4 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
 
             final_article = check_if_article_approved(blog_post_draft_two, editor_response_two)
+            get_editors_brief(editor_response_two)
