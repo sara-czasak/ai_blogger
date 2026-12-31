@@ -123,25 +123,26 @@ def get_quote_of_the_day():
     return quote, author
 
 
-def prepare_email_body():
+def prepare_email_body(title, review_count, editorial_verdict):
     with open("resources/email_template.txt", "r", encoding="utf-8") as file:
         email_template = file.read()
 
     user = os.getenv("USER")
     quote, author = get_quote_of_the_day()
     repo = os.getenv("REPO")
+
     email_template = (email_template
                       .replace("[USER]", user)
-                      .replace("[POST-TITLE]", "")
-                      .replace("[REVIEW-ROUNDS]", "")
-                      .replace("[EDITORIAL-VERDICT]", "")
+                      .replace("[POST-TITLE]", title)
+                      .replace("[REVIEW-ROUNDS]", review_count)
+                      .replace("[EDITORIAL-VERDICT]", editorial_verdict)
                       .replace("[QUOTE-OF-THE-DAY]", quote)
                       .replace("[QUOTE-AUTHOR]", author)
                       .replace("[REPO-NAME]", repo))
     return email_template
 
 
-def email_article() -> None:
+def email_article(title, review_count, editorial_verdict) -> None:
     gmail_user = os.getenv("EMAIL_FROM")
     app_password = os.getenv("GMAIL_APP_PASSWORD")
 
@@ -149,7 +150,7 @@ def email_article() -> None:
     msg['Subject'] = 'This is a test'
     msg['From'] = gmail_user
     msg['To'] = gmail_user
-    msg.set_content('This is the test message.\n')
+    msg.set_content(prepare_email_body(title, review_count, editorial_verdict))
     with smtplib.SMTP("smtp.gmail.com", 587) as s:
         s.starttls()
         s.login(gmail_user, app_password)

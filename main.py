@@ -1,7 +1,7 @@
 import py_simple
 from prompts import blogger_system_prompt, editor_system_prompt
 from tools import get_repo_releases, get_pull_request, get_source_file
-from functions import stream_messages_from_agents, get_editors_brief, check_if_article_approved, get_topic_and_post, save_topic
+from functions import stream_messages_from_agents, get_editors_brief, check_if_article_approved, get_topic_and_post, save_topic, email_article
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
 from dotenv import load_dotenv
@@ -98,6 +98,8 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
                      """,
                      editor_agent)
 
+    review_count = 1
+
     verdict = editor_response.partition("VERDICT:")[2].strip().splitlines()
     verdict = verdict[0].strip().upper() if verdict else ""
 
@@ -159,9 +161,17 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
                 """,
                 editor_agent)
 
+            review_count += 1
+            verdict = editor_response.partition("VERDICT:")[
+                2].strip().splitlines()
+            verdict = verdict[0].strip().upper() if verdict else ""
 
             final_article = check_if_article_approved(blog_post_draft_two, editor_response_two)
             get_editors_brief(editor_response_two, 2)
 
     if topic != "" and final_article:
         save_topic(topic)
+        title = final_article.strip().splitlines()[0].strip()[2:]
+        email_article(title=title,
+                      review_count=review_count,
+                      editorial_verdict=verdict)
