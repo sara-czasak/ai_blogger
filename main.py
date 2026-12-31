@@ -99,7 +99,7 @@ def save_topic(topic: str) -> None:
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 
-with open("editorial_feedback.txt", "r", encoding="utf-8") as file:
+with open("resources/editorial_feedback.txt", "r", encoding="utf-8") as file:
     editorial_feedback = file.read()
 
 
