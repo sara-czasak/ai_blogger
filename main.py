@@ -35,7 +35,7 @@ def save_article_draft(filename: str, article: str) -> None:
 
 
 def save_editor_brief(brief: str) -> None:
-    if not os.path.exists("./editor_briefs"):
+    if not os.path.exists("editor_briefs"):
         os.makedirs("editor_briefs")
     date = py_simple.dd_mm_yyyy()
     if os.path.exists(f"editor_briefs/{date}.md"):
