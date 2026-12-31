@@ -7,7 +7,9 @@ from pprint import pprint
 
 load_dotenv()
 GH_TOKEN = os.getenv("GH_TOKEN")
-RELEASES_ENDPOINT = 'https://api.github.com/repos/sara-czasak/py-simple-wrap/releases'
+REPO_OWNER = os.getenv("REPO_OWNER")
+REPO = os.getenv("REPO")
+RELEASES_ENDPOINT = f'https://api.github.com/repos/{REPO_OWNER}/{REPO}/releases'
 
 
 @tool
@@ -48,7 +50,7 @@ def get_pull_request(pull_request_number: int):
     - html_url: The pull request url
     - author: The pull request author
     """
-    pull_request_endpoint = f'https://api.github.com/repos/sara-czasak/py-simple-wrap/pulls/{pull_request_number}'
+    pull_request_endpoint = f'https://api.github.com/repos/{REPO_OWNER}/{REPO}/pulls/{pull_request_number}'
 
     data = {}
     try:
@@ -87,21 +89,9 @@ def get_source_file(file_path: str, release_tag: str):
             'Authorization': f'token {GH_TOKEN}',
             "Accept": "application/vnd.github.raw+json"
         }
-        endpoint = f"https://api.github.com/repos/sara-czasak/py-simple-wrap/contents/{file_path}?ref={release_tag}"
+        endpoint = f"https://api.github.com/repos/{REPO_OWNER}/{REPO}/contents/{file_path}?ref={release_tag}"
         response = requests.get(endpoint, headers=headers)
         response.raise_for_status()
         return response.text
     except Exception as e:
         return str(e)
-
-
-if __name__ == "__main__":
-    print("GET REPO RELEASES")
-    print(get_repo_releases.invoke({}))
-    print("-"*130 + "\n")
-    print("GET PULL REQUEST")
-    pprint(get_pull_request.invoke({"pull_request_number": 747}))
-    print("-"*130 + "\n")
-    print("GET SOURCE FILE")
-    print(get_source_file.invoke({"file_path": "py_simple_package/src/py_simple/__init__.py", "release_tag": "v0.10.0"}))
-    print("-"*130 + "\n")
