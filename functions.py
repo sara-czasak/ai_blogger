@@ -38,16 +38,16 @@ def save_article_draft(filename: str, article: str) -> None:
     save_attachment(article, "ARTICLE")
 
 
-def save_attachment(attachment: str, attachment_type: str) -> None:
+def save_attachment(attachment: str, attachment_type: str, mode: str = "w") -> None:
     if not os.path.exists("attachments"):
         os.makedirs("attachments")
     if attachment_type == "ARTICLE":
         path = "attachments/article.md"
-        with open(path, "w", encoding="utf-8") as file:
+        with open(path, mode, encoding="utf-8") as file:
             file.write(attachment)
     elif attachment_type == "EDITORS_NOTES":
         path = "attachments/editors_notes.md"
-        with open(path, "w", encoding="utf-8") as file:
+        with open(path, mode, encoding="utf-8") as file:
             file.write(attachment)
 
 
@@ -65,8 +65,6 @@ def save_editor_brief(brief: list[str]) -> None:
         with open(path, "a", encoding="utf-8") as file:
             for line in brief:
                 file.write(f"{line}\n")
-    editor_notes = "\n".join(brief)
-    save_attachment(editor_notes, "EDITORS_NOTES")
 
 
 def get_editors_brief(editors_output: str, pass_num: int) -> None:
@@ -81,9 +79,13 @@ def get_editors_brief(editors_output: str, pass_num: int) -> None:
         get_brief_end = brief[3:]
         get_brief_end.insert(0, "FIRST PASS:\n")
         brief = get_brief_start + get_brief_end
+        editor_notes = "\n".join(brief)
+        save_attachment(editor_notes, "EDITORS_NOTES")
     else:
         brief = brief[3:]
         brief.insert(0, "SECOND PASS:\n")
+        editor_notes = "\n".join(f"\n{brief}")
+        save_attachment(editor_notes, "EDITORS_NOTES", "a")
     save_editor_brief(brief)
 
 
