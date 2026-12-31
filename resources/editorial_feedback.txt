@@ -1,0 +1,33 @@
+Your opening paragraphs are engaging, but you tend to abandon
+the story once you introduce the technical feature.
+
+For your next article, try the following:
+
+- Build the entire article around one relatable situation.
+  Stay with that situation from beginning to end.
+
+- Introduce technical details through things happening in
+  the story. Show the reader what a feature does by describing
+  a problem, an action and its consequence.
+
+- Avoid bullet-point feature lists and headings that sound
+  like documentation. Weave relevant features naturally
+  into the narrative.
+
+- You don't need to explain every feature. Choose the details
+  that make the story more interesting or useful.
+
+- Let your personality come through in your observations,
+  comparisons and reactions. Be playful without forcing jokes.
+
+- Write as though you're sitting beside a beginner, showing
+  them something you genuinely think is cool.
+
+- End by resolving the situation you introduced at the start.
+  Give the reader a small moment of satisfaction, amusement
+  or discovery. Avoid generic concluding statements about
+  cleaner code, productivity or better software.
+
+Before finishing, ask yourself:
+Would someone enjoy reading this even if they weren't
+actively looking for documentation?
