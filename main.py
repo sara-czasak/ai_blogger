@@ -34,21 +34,23 @@ def save_article_draft(filename: str, article: str) -> None:
         file.write(article)
 
 
-def save_editor_brief(brief: str) -> None:
+def save_editor_brief(brief: list[str]) -> None:
     if not os.path.exists("editor_briefs"):
         os.makedirs("editor_briefs")
     date = py_simple.dd_mm_yyyy()
     if not os.path.exists(f"editor_briefs/{date}.md"):
         path = f"editor_briefs/{date}.md"
         with open(path, "w", encoding="utf-8") as file:
-            file.write(f"{brief}\n\n")
+            for line in brief:
+                file.write(f"{line}\n")
     else:
         path = f"editor_briefs/{date}.md"
         with open(path, "a", encoding="utf-8") as file:
-            file.write(f"{brief}\n\n")
+            for line in brief:
+                file.write(f"{line}\n")
 
 
-def get_editors_brief(editors_output) -> None:
+def get_editors_brief(editors_output: str) -> None:
     get_brief = editors_output.partition("EDITORIAL BRIEF:")[
         2].strip().splitlines()
 
