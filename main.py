@@ -27,7 +27,9 @@ def stream_messages_from_agents(prompt: str, agent) -> str:
 
 
 def save_article_draft(filename: str, article: str) -> None:
-    path = f"./drafts/{filename}.md"
+    if not os.path.exists("drafts"):
+        os.makedirs("drafts")
+    path = f"drafts/{filename}.md"
     with open(path, "w", encoding="utf-8") as file:
         file.write(article)
 
@@ -195,4 +197,3 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
 
             final_article = check_if_article_approved(blog_post_draft_two, editor_response_two)
-
