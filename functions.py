@@ -4,6 +4,7 @@ import py_simple
 import smtplib
 from dotenv import load_dotenv
 from email.message import EmailMessage
+import requests
 
 
 load_dotenv()
@@ -109,6 +110,38 @@ def save_topic(topic: str) -> None:
         file.write(f"{topic}\n")
 
 
+def get_quote_of_the_day():
+    api_ninjas_api = os.getenv("API_NINJAS_API")
+    r = requests.get(
+    "https://api.api-ninjas.com/v2/randomquotes?categories=success,wisdom",
+    headers={'X-Api-Key': api_ninjas_api},
+    timeout=30,
+)
+    r.raise_for_status()
+    quote = r.json()[0]['quote']
+    author = r.json()[0]['author']
+    return quote, author
+
+
+def prepare_email_body():
+    with open("resources/email_template.txt", "r", encoding="utf-8") as file:
+        email_template = file.read()
+
+    user = os.getenv("USER")
+    quote, author = get_quote_of_the_day()
+    repo = os.getenv("REPO")
+    email_template = (email_template
+                      .replace("[USER]", user)
+                      .replace("[POST-TITLE]", "")
+                      .replace("[REVIEW-ROUNDS]", "")
+                      .replace("[EDITORIAL-VERDICT]", "")
+                      .replace("[QUOTE-OF-THE-DAY]", quote)
+                      .replace("[QUOTE-AUTHOR]", author)
+                      .replace("[REPO-NAME]", repo))
+    return email_template
+
+print(prepare_email_body())
+
 def email_article() -> None:
     gmail_user = os.getenv("EMAIL_FROM")
     app_password = os.getenv("GMAIL_APP_PASSWORD")
@@ -123,4 +156,4 @@ def email_article() -> None:
         s.login(gmail_user, app_password)
         s.send_message(msg)
 
-email_article()
+# email_article()
