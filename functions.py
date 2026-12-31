@@ -35,6 +35,20 @@ def save_article_draft(filename: str, article: str) -> None:
     path = f"drafts/{filename}.md"
     with open(path, "w", encoding="utf-8") as file:
         file.write(article)
+    save_attachment(article, "ARTICLE")
+
+
+def save_attachment(attachment: str, attachment_type: str) -> None:
+    if not os.path.exists("attachments"):
+        os.makedirs("attachments")
+    if attachment_type == "ARTICLE":
+        path = "attachments/article.md"
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(attachment)
+    elif attachment_type == "EDITORS_NOTES":
+        path = "attachments/editors_notes.md"
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(attachment)
 
 
 def save_editor_brief(brief: list[str]) -> None:
@@ -51,6 +65,8 @@ def save_editor_brief(brief: list[str]) -> None:
         with open(path, "a", encoding="utf-8") as file:
             for line in brief:
                 file.write(f"{line}\n")
+    editor_notes = "\n".join(brief)
+    save_attachment(editor_notes, "EDITORS_NOTES")
 
 
 def get_editors_brief(editors_output: str, pass_num: int) -> None:
@@ -151,8 +167,13 @@ def email_article(title, review_count, editorial_verdict) -> None:
     msg['From'] = gmail_user
     msg['To'] = gmail_user
     msg.set_content(prepare_email_body(title, review_count, editorial_verdict))
+
+    with open("attachments/article.md", "r", encoding="utf-8") as file:
+        msg.add_attachment(file.read(), filename="article.md", subtype="markdown")
+    with open("attachments/editors_notes.md", "r", encoding="utf-8") as file:
+        msg.add_attachment(file.read(), filename="editors_notes.md", subtype="markdown")
+
     with smtplib.SMTP("smtp.gmail.com", 587) as s:
         s.starttls()
         s.login(gmail_user, app_password)
         s.send_message(msg)
-
