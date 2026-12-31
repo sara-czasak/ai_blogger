@@ -84,7 +84,7 @@ def get_editors_brief(editors_output: str, pass_num: int) -> None:
     else:
         brief = brief[3:]
         brief.insert(0, "SECOND PASS:\n")
-        editor_notes = "\n".join(f"\n{brief}")
+        editor_notes = "\n" + "\n".join(brief)
         save_attachment(editor_notes, "EDITORS_NOTES", "a")
     save_editor_brief(brief)
 

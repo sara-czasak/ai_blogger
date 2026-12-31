@@ -18,7 +18,7 @@ with open("resources/editorial_feedback.txt", "r", encoding="utf-8") as file:
 
 middleware = [
     ModelCallLimitMiddleware(run_limit=5, exit_behavior="error"),
-    ToolCallLimitMiddleware(run_limit=5, exit_behavior="error"),
+    ToolCallLimitMiddleware(run_limit=5, exit_behavior="continue"),
 ]
 
 blogger_model = py_simple.easy_ai.get_model(provider="google", model_name="gemini-3.5-flash", api_key=API_KEY)
