@@ -8,6 +8,7 @@ load_dotenv()
 GH_TOKEN = os.getenv("GH_TOKEN")
 REPO_OWNER = os.getenv("REPO_OWNER")
 REPO = os.getenv("REPO")
+SOURCE_ROOT = os.getenv("SOURCE_ROOT")
 RELEASES_ENDPOINT = f'https://api.github.com/repos/{REPO_OWNER}/{REPO}/releases'
 
 
@@ -70,17 +71,29 @@ def get_pull_request(pull_request_number: int):
         return str(e)
 
 
-@tool
+source_file_description = (
+    "Retrieve Python source code from a specific release of the configured repository. "
+    "For file_path, use the exact path relative to the repository root. "
+    "For release_tag, use the exact tag for the release you are checking."
+)
+
+if SOURCE_ROOT:
+    source_file_description += (
+        f" In this repository, look for Python implementation files under {SOURCE_ROOT}."
+    )
+
+@tool(description=source_file_description)
 def get_source_file(file_path: str, release_tag: str):
-    """Retrieve a source file from a specific release of the configured repository.
+    """Retrieve Python source code from a specific py-simple-wrap release.
 
     Args:
-        file_path: Exact path to the source file, relative to the repository
-            root. Use the path as it exists at the requested release tag.
-        release_tag: Exact tag for the release you want to inspect.
+        file_path: Full repository-relative path to the source file.
+            Python modules are located under py_simple_package/src/py_simple/.
+            Example: py_simple_package/src/py_simple/easy_terminal.py
+        release_tag: The exact release tag, e.g. v0.10.1.
 
     Returns:
-        The raw source code as text, or an error message if it cannot be retrieved.
+        The raw source code as text, or an error message.
     """
     try:
         headers = {
