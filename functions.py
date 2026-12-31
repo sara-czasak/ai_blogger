@@ -165,7 +165,7 @@ def email_article(title, review_count, editorial_verdict) -> None:
     app_password = os.getenv("GMAIL_APP_PASSWORD")
 
     msg = EmailMessage()
-    msg['Subject'] = 'This is a test'
+    msg['Subject'] = f"New Article: {title}"
     msg['From'] = gmail_user
     msg['To'] = gmail_user
     msg.set_content(prepare_email_body(title, review_count, editorial_verdict))
