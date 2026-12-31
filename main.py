@@ -34,6 +34,15 @@ def save_article_draft(filename: str, article: str) -> None:
         file.write(article)
 
 
+def save_editor_brief(brief: str) -> None:
+    if not os.path.exists("./editor_briefs"):
+        os.makedirs("editor_briefs")
+    date = py_simple.dd_mm_yyyy()
+    path = f"editor_briefs/{date}.md"
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(brief)
+
+
 def check_if_article_approved(post_draft: str, editors_response: str) -> str | None:
     editors_verdict = editors_response.partition("VERDICT:")[2].strip().splitlines()
     editors_verdict = editors_verdict[0].strip().upper() if editors_verdict else ""

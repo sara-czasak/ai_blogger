@@ -2,7 +2,6 @@ import requests
 from dotenv import load_dotenv
 import os
 from langchain.tools import tool
-from pprint import pprint
 
 
 load_dotenv()
