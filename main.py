@@ -102,7 +102,7 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
     verdict = verdict[0].strip().upper() if verdict else ""
 
     final_article = check_if_article_approved(post, editor_response)
-    get_editors_brief(editor_response)
+    get_editors_brief(editor_response, 1)
 
     if  verdict == "REVISE":
         blog_post_draft_two = stream_messages_from_agents(f"""
@@ -161,7 +161,7 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
 
 
             final_article = check_if_article_approved(blog_post_draft_two, editor_response_two)
-            get_editors_brief(editor_response_two)
+            get_editors_brief(editor_response_two, 2)
 
     if topic != "" and final_article:
         save_topic(topic)
