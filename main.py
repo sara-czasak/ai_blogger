@@ -38,7 +38,10 @@ def save_editor_brief(brief: str) -> None:
     if not os.path.exists("./editor_briefs"):
         os.makedirs("editor_briefs")
     date = py_simple.dd_mm_yyyy()
-    path = f"editor_briefs/{date}.md"
+    if os.path.exists(f"editor_briefs/{date}.md"):
+        path = f"editor_briefs/{date}(2).md"
+    else:
+        path = f"editor_briefs/{date}(1).md"
     with open(path, "w", encoding="utf-8") as file:
         file.write(brief)
 
