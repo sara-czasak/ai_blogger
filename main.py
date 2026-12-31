@@ -38,12 +38,14 @@ def save_editor_brief(brief: str) -> None:
     if not os.path.exists("editor_briefs"):
         os.makedirs("editor_briefs")
     date = py_simple.dd_mm_yyyy()
-    if os.path.exists(f"editor_briefs/{date}.md"):
-        path = f"editor_briefs/{date}(2).md"
+    if not os.path.exists(f"editor_briefs/{date}.md"):
+        path = f"editor_briefs/{date}.md"
+        with open(path, "w", encoding="utf-8") as file:
+            file.write(f"{brief}\n\n")
     else:
-        path = f"editor_briefs/{date}(1).md"
-    with open(path, "w", encoding="utf-8") as file:
-        file.write(brief)
+        path = f"editor_briefs/{date}.md"
+        with open(path, "a", encoding="utf-8") as file:
+            file.write(f"{brief}\n\n")
 
 
 def check_if_article_approved(post_draft: str, editors_response: str) -> str | None:

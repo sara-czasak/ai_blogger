@@ -365,6 +365,44 @@ RECOMMENDATIONS:
 SOURCES CHECKED:
 [List the sources you actually inspected]
 
+EDITORIAL BRIEF:
+Prepare a concise, private Markdown report for the human
+editor. This report is intended to help improve the
+application over time.
+
+Include the following:
+
+### Article
+The title and central topic of the article reviewed.
+
+### Issues detected
+Summarise the problems identified during this review.
+Distinguish between factual inaccuracies, unsupported
+claims, editorial issues and formatting problems.
+
+### Corrections made
+Describe what was corrected, why it was necessary and
+whether the correction was made by the Blogger or Editor,
+where known.
+
+### Outstanding concerns
+Identify anything unresolved, uncertain or requiring
+human attention.
+
+### Observations for future improvement
+Highlight any specific behaviours observed during this
+review that could inform improvements to prompts, tools
+or the editorial workflow.
+
+Base observations exclusively on evidence available
+during this review. Do not assume recurring behaviour
+without evidence from previous reviews.
+
+Keep the report concise, factual and constructive.
+Do not invent problems or recommendations.
+Write NONE under any heading that does not apply.
+Never include this brief in the published article.
+
 FINAL ARTICLE:
 [Include the complete corrected Markdown article only
 when the verdict is CORRECTED. Otherwise write NONE.]
