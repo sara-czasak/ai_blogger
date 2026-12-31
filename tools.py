@@ -72,16 +72,15 @@ def get_pull_request(pull_request_number: int):
 
 @tool
 def get_source_file(file_path: str, release_tag: str):
-    """Retrieve Python source code from a specific py-simple-wrap release.
+    """Retrieve a source file from a specific release of the configured repository.
 
     Args:
-        file_path: Full repository-relative path to the source file.
-            Python modules are located under py_simple_package/src/py_simple/.
-            Example: py_simple_package/src/py_simple/easy_terminal.py
-        release_tag: The exact release tag, e.g. v0.10.1.
+        file_path: Exact path to the source file, relative to the repository
+            root. Use the path as it exists at the requested release tag.
+        release_tag: Exact tag for the release you want to inspect.
 
     Returns:
-        The raw source code as text, or an error message.
+        The raw source code as text, or an error message if it cannot be retrieved.
     """
     try:
         headers = {

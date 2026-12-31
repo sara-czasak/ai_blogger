@@ -5,7 +5,12 @@ from langchain.agents import create_agent
 from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
 import os
 from langchain.messages import AIMessageChunk
+from dotenv import load_dotenv
+import os
 
+
+load_dotenv()
+REPO = os.getenv("REPO")
 
 def stream_messages_from_agents(prompt: str, agent) -> str:
     data = ""
@@ -125,7 +130,7 @@ with open("resources/topics.txt", "r", encoding="utf-8") as file:
 
 blog_post_draft = stream_messages_from_agents(f"""
                  Your task is to research and write a new blog post about
-                 py-simple-wrap for Python beginners.
+                 {REPO} for Python beginners.
 
                  Use your available tools to explore the project's releases
                  and identify a worthwhile story.
