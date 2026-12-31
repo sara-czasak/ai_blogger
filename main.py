@@ -162,7 +162,7 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
                 editor_agent)
 
             review_count += 1
-            verdict = editor_response.partition("VERDICT:")[
+            verdict = editor_response_two.partition("VERDICT:")[
                 2].strip().splitlines()
             verdict = verdict[0].strip().upper() if verdict else ""
 
@@ -173,5 +173,5 @@ if blog_post_draft.strip() and blog_post_draft.lower().strip() != "skip":
         save_topic(topic)
         title = final_article.strip().splitlines()[0].strip()[2:]
         email_article(title=title,
-                      review_count=review_count,
+                      review_count=str(review_count),
                       editorial_verdict=verdict)
